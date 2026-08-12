@@ -13,9 +13,162 @@ vector<string> split(const string &);
  * The function accepts 2D_STRING_ARRAY queries as parameter.
  */
 
-vector<int> contacts(vector<vector<string>> queries) {
+struct Node {
+    unordered_map<char, Node*> children;
+    int count = 0;
+};
+
+void addWord(Node* root, string word) { 
+    Node* current = root;
+for(char c : word){            
+    if(current -> children.find(c) == current->children.end() )
+    {
+        //currentChild ->children[c] = n;
+        //children[p] = n;
+        Node *n = new Node();
+        current->children[c] = n;            
+    }
+    
+    current=current->children[c];
+    current->count++;        
+}
+
+
+
+
+//cuantos indices?! CPU_ALLOC_SIZE
+
+vector<int> manhattan1D(vector<int> & borough ) {
+
+    //buscar el primer 1
+    //y todos los 1 para actualizar si hay 1 mas barato
+
+    auto i1s = borough.begin();
+    auto i = borough.begin();
+
+   //Q: como inicializo un arrary todos con el mismo numero en C++?
+    array<int, borough.size()> mapped = {5};
+
+    vector<int> mapper (borough.size(), borough.size() );
+
+    i1s = std::find(borough.begin(), borough.end(), 1);
+    while(i1s != borough.end()) {
+        
+        mapped[i] = std::abs( i1s - i);
+        
+        if(i == i1s)
+        {
+            i1s = std::find(i1s, borough.end(), 1);
+        }
+
+        i++;
+    }
+
+    vector<int> revMapper ( borough.size(), borough.size() );
+    auto j1s = borough.end();
+    auto j = borough.end();
+
+    j1s = std::find(borough.end(), borough.begin(), 1);
+
+    while(j1s != borough.start() - 1) {
+        
+        revMapper[i] = std::abs( j1s - j);
+        
+        if(j == j1s)
+        {
+            j1s = std::find(borough.start(), j1s, 1);
+        }
+
+        j--;
+    }
 
     
+    //Aca quedamos, copia y pega en
+
+    
+   //Q: como hago un mapping asi pero en C++?
+    map = borugh.map(v, i) => Math.abs(ind1 - i);
+
+    //findNext index
+
+    //vuelva a pasar por map y actualize si es menor al valor q ya estaba 
+
+    for()
+
+
+
+
+}
+
+
+
+
+
+
+
+int find(Node* root, string word) { 
+    Node* current = root;
+    for(char c : word){
+        // cout << "LG: search c: ' " << c << "'" << endl;
+        
+        if(current -> children.find(c) != current->children.end() )
+        {
+            current=current->children[c];         
+        }
+        else
+        {
+            return 0;
+        }
+       
+    }
+    
+    // cout << "LGFIND: tantos hay porprefix : ' " << current->count << "'" << endl;
+
+    return current->count;
+   
+}
+
+
+
+
+
+vector<int> contacts(vector<vector<string>> queries) {
+
+    vector<int> founds;
+    Node* root = new Node();
+    
+    for (auto q : queries ) {
+        
+        cout <<  "Query: " << ","<< endl;
+        //for (int i = 0; i < q.size(); i++) {
+            
+            
+            //std::pair<string,string> pp { q[i]};
+           // cout << i << ": " << q[i] << ","<< endl;
+        //}
+            string cmd = q[0], word = q[1];
+            
+            // cout << "LG: " << cmd << ","<< word << endl;
+            
+            
+            int curFounds = 0;
+            
+            if(cmd == "add"){
+                
+               
+                addWord( root,  word);
+             
+            }
+            else if(cmd == "find")
+            {
+                curFounds = find(root, word);
+                founds.push_back(curFounds);
+                // cout << "DB curr founds of this word: "<< word << ": " << curFounds;
+            }            
+            
+    }
+    
+    return founds;
 
 }
 
