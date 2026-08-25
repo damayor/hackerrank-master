@@ -41,12 +41,10 @@ function treeHeight(root) {
     if(root === null)
     {
         //console.log("Nada pa sumar ps no existe");
-
         return 0;
     }
     else
     {
-        
         console.log("LEFT: ",root.left, "RIGHT: ", root.right);
 
         const leftH = treeHeight(root.left);  
@@ -55,9 +53,6 @@ function treeHeight(root) {
         console.log("LEFT Heigh",leftH, "RIGHT Heigh", rightH);
         return 1 + Math.max(leftH, rightH);
     }
-    
-    
-
 }
 
 /* tail begins */
