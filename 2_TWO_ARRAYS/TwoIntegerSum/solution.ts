@@ -1,7 +1,7 @@
 class Solution {
     /**
      * @param {number[]} numbers
-     * @param {number} target
+     * @param {number} target   
      * @return {number[]}
      */
     twoSum(numbers: number[], target: number): number[] {
